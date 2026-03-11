@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Login - RENTWHEELZ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-page">
+
+<main class="login-box" role="main">
+    <h2>Admin Login</h2>
+    <label for="loginUser" class="visually-hidden">Username</label>
+    <input type="text" id="loginUser" placeholder="Enter Username" aria-label="Username">
+    <label for="loginPass" class="visually-hidden">Password</label>
+    <input type="password" id="loginPass" placeholder="Enter Password" aria-label="Password">
+    <button type="button" id="loginBtn" onclick="login()">Login</button>                                
+    <p id="errorMsg" role="status" aria-live="polite"></p>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
+

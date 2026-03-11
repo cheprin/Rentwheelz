@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>RENTWHEELZ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar" role="banner">
+        <h1>RENTWHEELZ REGISTRATION</h1>
+        <button class="logoutBtn" type="button" onclick="logout()">Logout</button>
+    </header>
+
+    <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+            <li onclick="showSection('owners')" role="button" tabindex="0">Owners</li>
+            <li onclick="showSection('vehicles')" role="button" tabindex="0">Vehicles</li>
+            <li onclick="showSection('bookings')" role="button" tabindex="0">Bookings</li>
+            <li onclick="showSection('feedback')" role="button" tabindex="0">Feedback</li>
+        </ul>
+    </nav>
+
+    <main class="container" role="main">
+<!-- ⭐ OWNERS SECTION -->
+<div id="owners" class="page-section">
+    <div class="card">
+        <h2>Vehicle Owners</h2>
+        <button class="addBtn" onclick="showOwnerForm()">+ Add Owner</button>
+
+        <table id="ownersTable">
+            <tr>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Address</th>
+                <th>Aadhar No</th>
+                <th>Vehicle No</th>
+                <th>License No</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </table>
+    </div>
+
+    <!-- OWNER FORM -->
+    <div id="ownerForm" class="formCard hidden" aria-hidden="true">
+        <h3 id="formTitle">Add Owner</h3>
+
+        <input id="ownerName" aria-label="Owner name" placeholder="Owner Name" type="text">
+        <input id="ownerPhone" aria-label="Owner phone" placeholder="Phone Number" type="tel">
+        <input id="ownerAddress" aria-label="Owner address" placeholder="Address" type="text">
+        <input id="ownerAadhar" aria-label="Aadhar number" placeholder="Aadhar Number (12 digits)" type="text">
+        <input id="ownerVehicleNo" aria-label="Vehicle number" placeholder="Vehicle Number (TN-XX-XXXX)" type="text">
+        <input id="ownerLicenseNo" aria-label="License number" placeholder="License Number" type="text">
+
+        <select id="ownerStatus" aria-label="Owner status">
+            <option value="Approved">Approved</option>
+            <option value="Pending">Pending</option>
+        </select>
+
+        <button id="saveOwnerBtn" onclick="saveOwner()">Save Owner</button>
+        <button type="button" onclick="hideOwnerForm()">Cancel</button>
+    </div>
+</div>
+
+
+    <!-- VEHICLES -->
+    <div id="vehicles" class="page-section hidden">
+        <div class="card">
+            <h2>Vehicles</h2>
+            <button class="addBtn" onclick="showVehicleForm()">+ Add Vehicle</button>
+
+            <table id="vehiclesTable">
+                <tr><th>Model</th><th>Type</th><th>Owner</th><th>Mileage</th><th>Fuel</th><th>Price</th><th>documents issued</th><th>Status</th><th>Actions</th></tr>
+            </table>
+        </div>
+
+        <div id="vehicleForm" class="formCard hidden" aria-hidden="true">
+            <h3>Add Vehicle</h3>
+            <input id="vehicleModel" placeholder="Model">
+            <select id="vehicleType">
+                <option>Scooter</option><option>Bike</option><option>Car</option>
+            </select>
+            <input id="vehicleOwner" placeholder="Owner">
+            <input id="vehicleMileage" placeholder="Mileage (km/l)">
+            <select id="vehicleFuel"><option>Petrol</option><option>Diesel</option><option>Electric</option></select>
+            <input id="vehiclePrice" placeholder="Price/day">
+            <div class="doc-box">
+                <label><input type="checkbox" class="doc" value="Aadhar"> Aadhar</label>
+                <label><input type="checkbox" class="doc" value="License"> License</label>
+                <label><input type="checkbox" class="doc" value="Vehicle RC"> Vehicle RC</label>
+              </div>              
+            <select id="vehicleStatus" aria-label="Vehicle status"><option>Available</option><option>Booked</option></select>
+
+            <button id="saveVehicleBtn" onclick="saveVehicle()">Save Vehicle</button>
+        </div>
+    </div>
+
+    <!-- BOOKINGS -->
+    <div id="bookings" class="page-section hidden">
+        <div class="card">
+            <h2>Bookings</h2>
+            <button class="addBtn" onclick="showBookingForm()">+ Add Booking</button>
+
+            <table id="bookingsTable">
+                <tr><th>User</th><th>Vehicle</th><th>Start</th><th>End</th><th>Amount</th><th>Status</th><th>Actions</th></tr>
+            </table>
+        </div>
+
+            <div id="bookingForm" class="formCard hidden" aria-hidden="true">
+            <h3>Add Booking</h3>
+            <input id="bookingUser" placeholder="User Name">
+            <select id="bookingVehicle"></select>
+            <input id="rentPrice" placeholder="Rent Price" readonly>
+            <input type="date" id="startDate">
+            <input type="date" id="endDate">
+            <select id="bookingStatus">
+                <option>Pending</option><option>Confirmed</option><option>Completed</option>
+            </select>
+            <button id="saveBookingBtn" onclick="saveBooking()">Save Booking</button>
+            <button type="button" onclick="hideBookingForm()">Cancel</button>
+        </div>
+    </div>
+    <!-- FEEDBACK -->
+    <div id="feedback" class="page-section hidden">
+        <div class="card">
+            <h2>Feedback</h2>
+            <button class="addBtn" onclick="showFeedbackForm()">+ Add Feedback</button>
+            <table id="feedbackTable">
+                <tr><th>User</th><th>Vehicle</th><th>Rating</th><th>Review</th><th>Actions</th></tr>
+            </table>
+        </div>
+
+        <div id="feedbackForm" class="formCard hidden" aria-hidden="true">
+            <h3>Add Feedback</h3>
+            <input id="feedbackUser" placeholder="User Name">
+            <select id="feedbackVehicle"></select>
+            <select id="feedbackRating">
+                <option>⭐</option><option>⭐⭐</option><option>⭐⭐⭐</option><option>⭐⭐⭐⭐</option><option>⭐⭐⭐⭐⭐</option>
+            </select>
+            <textarea id="feedbackText" placeholder="Review"></textarea>
+           <button id="saveFeedbackBtn" onclick="saveFeedback()">Save Feedback</button>
+            <button type="button" onclick="hideFeedbackForm()">Cancel</button>
+        </div>
+    </div>
+
+    </main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

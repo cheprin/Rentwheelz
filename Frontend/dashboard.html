@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RentWheelz Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Small overrides local to dashboard to keep changes scoped */
+    .dashboard-wrapper {
+      display: flex;
+      min-height: calc(100vh - 72px);
+    }
+
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(180deg, #0f172a, #1e293b);
+      color: #e6eef8;
+      padding: 28px 18px;
+    }
+
+    .sidebar h2 {
+      margin: 0 0 18px 0;
+      font-size: 20px;
+      color: #fff;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar li {
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .sidebar li:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .main-area {
+      flex: 1;
+      padding: 36px;
+    }
+
+    .panel {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .auth-card {
+      background: rgba(255, 255, 255, 0.96);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(2, 6, 23, 0.12);
+    }
+
+    .auth-card h3 {
+      margin-top: 0;
+      color: #1e40af;
+    }
+
+    .toggle-links {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .toggle-links button {
+      flex: 1;
+    }
+
+    .small {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    @media (max-width:860px) {
+      .panel {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        width: 200px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="navbar">
+    <h1>RENTWHEELZ</h1>
+  </header>
+
+  <div class="dashboard-wrapper">
+    <aside class="sidebar" aria-label="Dashboard Navigation">
+      <h2>Dashboard</h2>
+      <ul>
+        <li onclick="showInfo('home')">Home</li>
+        <li onclick="showInfo('about')">About</li>
+        <li onclick="showInfo('contact')">Contact</li>
+        <li onclick="showInfo('sources')">Sources</li>
+      </ul>
+    </aside>
+
+    <main class="main-area">
+      <div id="infoHome" class="card">
+        <h2>Welcome to RentWheelz</h2>
+        <p class="small">Choose an action on the right to login or register as an Owner or User.</p>
+      </div>
+
+      <div class="panel">
+        <div class="auth-card">
+          <div class="toggle-links">
+            <button id="showLoginBtn" onclick="switchAuth('login')">Login</button>
+            <button id="showRegBtn" onclick="switchAuth('register')">Register</button>
+          </div>
+
+          <div id="loginForm">
+            <h3>Login</h3>
+            <div>
+              <input id="loginUser" placeholder="Username" required>
+              <input id="loginPass" placeholder="Password" type="password" required>
+              <div style="display:flex;gap:8px;margin-top:8px;">
+                <button type="button" onclick="login('admin')">Admin</button>
+                <button type="button" onclick="login('owner')">Owner</button>
+                <button type="button" onclick="login('user')">User</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="registerOptions" class="hidden">
+            <h3>Register</h3>
+            <p class="small">Choose registration type below.</p>
+            <div style="display:flex;gap:8px;margin-top:10px;">
+              <button onclick="showRegForm('owner')">Register Owner</button>
+              <button onclick="showRegForm('user')">Register User</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-card" id="sideCard">
+          <div id="ownerReg" class="hidden">
+            <h3>Owner Registration</h3>
+            <form id="ownerRegForm">
+              <input name="owner_fullname" placeholder="Full name" required>
+              <input name="owner_phone" placeholder="Phone" required>
+              <input name="owner_aadhar" placeholder="Aadhar" required>
+              <input name="owner_vehicle_no" placeholder="Vehicle No" required>
+              <input name="owner_vehicle_model" placeholder="Vehicle Model (e.g. Activa, Prius)" required>
+              <label class="small">Vehicle Type</label>
+              <select name="owner_vehicle_type" required>
+                <option value="">Select type</option>
+                <option value="Car">Car</option>
+                <option value="Bike">Bike</option>
+                <option value="Scooter">Scooter</option>
+                <option value="EV">EV</option>
+              </select>
+              <input id="regUser" placeholder="Username" required>
+              <input id="regPass" type="password" placeholder="Password" required>
+              <button type="button" onclick="register('owner')">Register Owner</button>
+            </form>
+          </div>
+
+          <div id="userReg" class="hidden">
+            <h3>User Registration</h3>
+            <form id="userRegForm">
+              <input name="user_id" placeholder="ID" required>
+              <input name="user_fullname" placeholder="Full name" required>
+              <input name="user_mobile" placeholder="Mobile number" required>
+              <label class="small">License (upload)</label>
+              <input name="user_license" type="file" accept=".jpg,.jpeg,.png,.pdf" required>
+              <input name="user_aadhar" placeholder="Aadhar number" required>
+              <input name="user_email" placeholder="Email" type="email" required>
+              <input name="user_city" placeholder="City" required>
+              <input name="user_state" placeholder="State" required>
+              <input name="user_pincode" placeholder="Pincode" required>
+              <input id="userRegUser" placeholder="Username" required>
+              <input id="userRegPass" type="password" placeholder="Password" required>
+              <button type="button" onclick="register('user')">Register User</button>
+            </form>
+          </div>
+
+          <div id="infoPanel">
+            <h3>Quick Info</h3>
+            <p class="small">If you already have an account, use the Login. New owners and users should register first.
+            </p>
+            <p class="small">Registered users can later login from the Login page.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function showInfo(id) {
+      const target = document.getElementById('infoHome');
+      const owners = (JSON.parse(localStorage.getItem('owners') || '[]')).length;
+      const vehicles = (JSON.parse(localStorage.getItem('vehicles') || '[]')).length;
+      const bookings = (JSON.parse(localStorage.getItem('bookings') || '[]')).length;
+      const users = (JSON.parse(localStorage.getItem('users') || '[]')).length;
+
+      let html = '';
+      if (id === 'home') {
+        html = `
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="info-illustration"> 
+              <!-- Use provided car-row image (save attachment as assets/images/car-row.jpg) -->
+              <img src="assets/images/car-row.jpg" alt="Cars" class="info-photo">
+            </div>
+            <div style="flex:1;">
+              <h2>Overview</h2>
+              <p class="small">Quick snapshot of your RentWheelz workspace. Use the left navigation to access sections.</p>
+              <div id="homeMedia" class="home-media" style="margin-top:12px;"></div>
+              <div class="stats" style="margin-top:14px;">
+                <div class="stat-card"><h2>${owners}</h2><p>Owners</p></div>
+                <div class="stat-card"><h2>${vehicles}</h2><p>Vehicles</p></div>
+                <div class="stat-card"><h2>${bookings}</h2><p>Bookings</p></div>
+                <div class="stat-card"><h2>${users}</h2><p>Users</p></div>
+              </div>
+              <p class="small" style="margin-top:12px;">Tip: Register an Owner or User from the right panel to get started.</p>
+            </div>
+          </div>
+        `;
+      } else if (id === 'about') {
+        html = `
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="info-illustration">
+              <!-- gear/handshake SVG -->
+              <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="about">
+                <rect width="120" height="120" rx="12" fill="#fff7ed" stroke="#fff1e6"/>
+                <g transform="translate(12,12)">
+                  <circle cx="40" cy="40" r="18" fill="#fde68a" stroke="#f59e0b"/>
+                  <path d="M70 75c-6-8-18-10-27-6" stroke="#f97316" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  <rect x="65" y="20" width="30" height="16" rx="4" fill="#93c5fd"/>
+                </g>
+              </svg>
+            </div>
+            <div style="flex:1;">
+              <h2>About RentWheelz</h2>
+              <p class="small">RentWheelz is a lightweight vehicle rental demo app for managing owners, vehicles and bookings locally in your browser. It stores data in <strong>localStorage</strong> so you can experiment without a backend.</p>
+              <p class="small">Features included: owner & user registration, vehicle management, bookings, and feedback. This is intended as a starter project you can extend with a server and database.</p>
+            </div>
+          </div>
+        `;
+      } else if (id === 'contact') {
+        html = `
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="info-illustration">
+              <!-- contact SVG: envelope + nodes -->
+              <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="contact">
+                <rect width="120" height="120" rx="12" fill="#f0fdf4" stroke="#dcfce7"/>
+                <path d="M14 36l46 28 46-28" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
+                <rect x="12" y="32" width="96" height="56" rx="6" fill="#ecfccb" stroke="#86efac"/>
+                <circle cx="92" cy="38" r="6" fill="#60a5fa"/>
+              </svg>
+            </div>
+            <div style="flex:1;">
+              <h2>Contact & Support</h2>
+              <p class="small">For questions or improvements, use one of the channels below:</p>
+              <ul style="margin-top:8px;color:#475569">
+                <li><strong>Email:</strong> support@rentwheelz.example</li>
+                <li><strong>Phone:</strong> +1 555-555-555</li>
+                <li><strong>Office:</strong> 123 Rental St, Mobility City</li>
+              </ul>
+              <p class="small" style="margin-top:10px">Quick message: <a href="mailto:support@rentwheelz.example">send email</a></p>
+            </div>
+          </div>
+        `;
+      } else if (id === 'sources') {
+        html = `
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <div class="info-illustration">
+              <!-- sources SVG: folder + code -->
+              <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="sources">
+                <rect width="120" height="120" rx="12" fill="#f8fafc" stroke="#e6eef8"/>
+                <rect x="18" y="30" width="84" height="52" rx="6" fill="#fff" stroke="#c7d2fe"/>
+                <path d="M34 56h52" stroke="#6366f1" stroke-width="3" stroke-linecap="round"/>
+                <text x="30" y="46" fill="#475569" font-size="10">/src</text>
+              </svg>
+            </div>
+            <div style="flex:1;">
+              <h2>Project Sources</h2>
+              <p class="small">Files inside this workspace (use these to extend the app):</p>
+              <ul style="margin-top:8px;color:#475569">
+                <li><a href="index.html">index.html</a> — Admin dashboard & management</li>
+                <li><a href="dashboard.html">dashboard.html</a> — Landing page with login/register</li>
+                <li><a href="login.html">login.html</a> — Login screen</li>
+                <li><a href="script.js">script.js</a> — App logic and storage</li>
+                <li><a href="style.css">style.css</a> — Styling and layout</li>
+                <li><a href="assets/">assets/</a> — Images and static resources</li>
+              </ul>
+              <p class="small" style="margin-top:8px">To connect a backend, replace localStorage logic in <strong>script.js</strong> with API calls.</p>
+            </div>
+          </div>
+        `;
+      } else {
+        html = `<h2>${id.charAt(0).toUpperCase() + id.slice(1)}</h2><p class="small">No additional info.</p>`;
+      }
+
+      target.innerHTML = `<div class="card">${html}</div>`;
+    }
+
+    function switchAuth(mode) {
+      document.getElementById('loginForm').classList.toggle('hidden', mode !== 'login');
+      document.getElementById('registerOptions').classList.toggle('hidden', mode !== 'register');
+      document.getElementById('ownerReg').classList.add('hidden');
+      document.getElementById('userReg').classList.add('hidden');
+    }
+
+    function showRegForm(type) {
+      document.getElementById('ownerReg').classList.toggle('hidden', type !== 'owner');
+      document.getElementById('userReg').classList.toggle('hidden', type !== 'user');
+      document.getElementById('infoPanel').classList.toggle('hidden', true);
+      document.getElementById('loginForm').classList.add('hidden');
+      document.getElementById('registerOptions').classList.remove('hidden');
+    }
+
+    function prefillDemo() {
+      // demo filler — navigates to existing login page
+      location.href = 'login.html';
+    }
+
+    // default view
+    switchAuth('login');
+  </script>
+  <script src="script.js"></script>
+</body>
+
+</html>

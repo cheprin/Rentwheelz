@@ -1,0 +1,16 @@
+{
+  "owners": [
+    { "name": "Arun Kumar", "phone": "9876543210", "verified": true },
+    { "name": "Ravi", "phone": "9488793211", "verified": false }
+  ],
+
+  "vehicles": [
+    { "model": "Honda Activa 6G", "type": "Scooter", "owner": "Arun Kumar", "pricePerDay": 500 },
+    { "model": "Suzuki Gixxer 155", "type": "Bike", "owner": "Ravi", "pricePerDay": 800 }
+  ],
+
+  "bookings": [
+    { "user": "Karthik", "vehicle": "Activa 6G", "startDate": "2025-02-10", "endDate": "2025-02-11", "status": "Completed" },
+    { "user": "Vijay", "vehicle": "Gixxer 155", "startDate": "2025-02-13", "endDate": "2025-02-14", "status": "Pending" }
+  ]
+}
